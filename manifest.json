@@ -1,0 +1,23 @@
+{
+  "name": "WebTime",
+  "description": "Track and manage time spent across websites",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_title": "WebTime",
+    "default_popup": "src/popup.html",
+    "default_icon": "src/icons/active.png"
+  },
+  "icons": {
+    "16": "src/icons/active.png",
+    "32": "src/icons/active.png",
+    "48": "src/icons/active.png",
+    "128": "src/icons/active.png"
+  },
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/scripts/background.js",
+    "type": "module"
+  },
+  "permissions": ["activeTab", "scripting", "storage", "alarms"]
+}

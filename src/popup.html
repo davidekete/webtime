@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebTime</title>
+    <link rel="stylesheet" href="popup.css" />
+    <script defer src="scripts/popup.js"></script>
+  </head>
+  <body>
+    <div class="app">
+
+      <!-- Header -->
+      <div class="header">
+        <h1 class="header-title">WebTime</h1>
+      </div>
+
+      <!-- Stats Card -->
+      <div class="card stats-card">
+        <div class="stats-header">
+          <div>
+            <div class="stats-label">Daily Average</div>
+            <div class="stats-time" id="daily-average">--</div>
+          </div>
+          <div class="stats-change" id="weekly-change"></div>
+        </div>
+        <div class="chart-area">
+          <div class="chart-y-labels">
+            <span id="chart-max-label">10h</span>
+            <span></span>
+            <span class="zero-label">0</span>
+          </div>
+          <div class="chart-bars" id="chart-bars"></div>
+        </div>
+        <div class="chart-x-labels" id="chart-x-labels"></div>
+        <div class="card-divider"></div>
+        <button class="see-all-btn" id="see-all-btn">
+          <span>See All Activity</span>
+          <span class="row-arrow">›</span>
+        </button>
+      </div>
+
+      <div class="updated-label" id="updated-label"></div>
+
+      <!-- All Activity (hidden by default) -->
+      <div id="activity-section" style="display:none">
+        <div class="section-header">Today's Activity</div>
+        <div class="card" id="activity-list"></div>
+      </div>
+
+      <!-- Limits Section -->
+      <div class="section-header">Limit Usage</div>
+      <div class="card limits-card" id="limits-list">
+        <div class="empty-state" id="empty-limits">No limits set</div>
+      </div>
+
+      <button class="add-btn" id="add-limit-btn">+ Add Website Limit</button>
+    </div>
+
+    <!-- Add Limit Sheet -->
+    <div class="sheet-overlay" id="sheet-overlay" style="display:none">
+      <div class="sheet">
+        <div class="sheet-header">
+          <button class="sheet-action" id="sheet-cancel">Cancel</button>
+          <span class="sheet-title">Add Limit</span>
+          <button class="sheet-action sheet-action-confirm" id="sheet-confirm">Add</button>
+        </div>
+        <div class="sheet-body">
+          <input
+            type="text"
+            class="sheet-input"
+            id="limit-domain"
+            placeholder="Website (e.g. youtube.com)"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div class="sheet-row time-row">
+            <div class="time-col">
+              <input type="number" class="time-input" id="limit-hours" min="0" max="23" value="0" />
+              <label class="time-label">hr</label>
+            </div>
+            <div class="time-col">
+              <input type="number" class="time-input" id="limit-minutes" min="0" max="59" value="30" />
+              <label class="time-label">min</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
